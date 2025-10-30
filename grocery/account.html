@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href='https://fonts.googleapis.com/css?family=Nunito Sans' rel='stylesheet'>
+ <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito Sans';
+    }
+
+body {
+    background-color: #fff;
+    color: #333;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: #fff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 120px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    color: #333;
+}
+
+.logo span {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #4caf50;
+    border-radius: 50px;
+    padding: 5px 20px;
+    width: 60%;
+    height:50px;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    width: 100%;
+    font-size: 20px;
+}
+
+.search-bar input::placeholder {
+    color: #fff;
+    opacity: 0.9;
+}
+
+.search-bar button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.register-btn button {
+    background: #4caf50;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Navigation */
+nav {
+    background: #fff;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    display: inline-flex;
+    gap: 50px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #4caf50;
+}
+ .profile img{
+  width: 80px;
+  height:80px;
+  border-radius: 50px;
+}
+
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 60px auto;
+}
+
+
+h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+
+.account-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  margin-top: 50px;
+  flex-direction: column;
+  gap: 45px;
+  flex: 1;
+  
+  line-height:2rem;
+}
+
+.sidebar button {
+  border: 1px solid black;
+  padding: 18px 16px;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 300px;
+  height:80px;
+  background-color: #44b044;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.sidebar button.active {
+  background-color: #000;
+  color: #fff;
+}
+
+.sidebar button:hover:not(.active) {
+  background-color: #2e9e2e;
+}
+
+/* Right Side Form */
+.account-details {
+  flex: 3;
+font-size: 20px;
+  padding: 18px 16px;
+  border-radius: 15px;
+  margin-left: 100px;
+  position: relative;
+}
+
+/* Profile Image */
+.profile-pic {
+  position: absolute;
+  top: -40px;
+  right: 40px;
+}
+
+.profile-pic img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+/* Form */
+form {
+  margin-top: 30px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: 500;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+input {
+  padding: 20px 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 18px;
+}
+
+input:focus {
+  border-color: #44b044;
+  outline: none;
+}
+
+.update-btn {
+  background-color: #44b044;
+  color: #fff;
+  border: none;
+  padding: 18px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+  font-size: 22px;
+}
+
+.update-btn:hover {
+  background-color: #2d9e2d;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .account-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .account-details {
+    width: 100%;
+  }
+
+  .profile-pic {
+    position: static;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+}
+
+
+.footer {
+  background-color: #f6a623;  
+  color: #000;
+  padding: 50px 80px 20px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* Left section */
+.footer-left {
+  flex: 1 1 150px;
+}
+
+.footer-left .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-left .logo img {
+  width: 120px;
+  height: 120px;
+}
+
+.footer-left h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.footer-left span {
+  font-weight: 400;
+  font-size: 16px;
+  display: block;
+}
+
+.social-title {
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.social-icons {
+  margin-top: 10px;
+}
+
+.social-icons a {
+  color: #000;
+  font-size: 22px;
+  margin-right: 15px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+
+.footer-links {
+  display: flex;
+  flex: 3;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-column h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: capitalize;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.footer-column ul li a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #fff;
+}
+
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+  margin-top: 40px;
+  padding-top: 15px;
+  font-size: 14px;
+}
+
+.footer-bottom a {
+  color: #000;
+  text-decoration: none;
+  margin: 0 5px;
+  transition: color 0.3s;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
+
+
+@media (max-width: 768px) {
+  .footer-container,.flex-box,ul {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  header{
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    row-gap: 20px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.image-box img{
+  width:150px;
+  height:250px
+}
+.footer-column1{
+  display: flex;
+  gap:20px;
+}
+
+
+.notification-box {
+      position: absolute;
+      top: 90px;
+      right: 60px;
+      background: #49b65b;
+      color: white;
+      border-radius: 15px;
+      padding: 20px 30px;
+      width: 820px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .notification-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .notification-header h4 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .close-btn {
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      color: #222;
+    }
+
+    .notification-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .notification-box li {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+     .cart-badge {
+      position: absolute;
+      margin-top: 5px;
+      margin-right: 55px;
+      background: #e74c3c;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 10px;
+    }
+
+
+.popup-menu {
+  position: absolute;
+  top: 70px;
+  right: 60px;
+  background-color: #27ae60;
+  color: white;
+  border-radius: 6px;
+  width: 220px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+.popup-menu.show {
+  display: flex;
+}
+
+.popup-menu h3 {
+  margin: 0;
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.popup-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popup-menu ul li {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.popup-menu ul li:last-child {
+  border-bottom: none;
+}
+
+.popup-menu ul li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 10px 15px;
+  transition: background 0.3s;
+}
+
+.popup-menu ul li a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+
+
+
+    </style>
+</head>
+<body>
+  <header>
+        <div class="logo">
+            <img src="logo.png" alt="The Market Grocery Logo">
+           
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search product category">
+            <i class="fa fa-search" style="font-size:24px; color:black;"></i>
+        </div>
+          <img  class="profile" src="23.png" alt="Profile" id="profileIcon">
+          <a href="wishlist.html"> <i class="fa-regular fa-heart" style="font-size:30px; color:black;"></i></a>
+         <a href="cart.html"> <i class="fa-solid fa-cart-shopping" style="font-size:30px; color:black;">
+           <span class="cart-badge">1</span>
+         </i></a>
+      <i class="fa fa-bell" style="font-size:30px" id="bellIcon"></i>
+        </ul>
+
+    </header>
+  <div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li><a href="account.html">Personal Information</a></li>
+      <li><a href="order-complete.html">My order</a></li>
+      <li><a href="track-order.html">Tracking order</a></li>
+      <li><a href="password.html">Password Manager</a></li>
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </div>
+
+ 
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="shopping.html">Shopping</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="about.html">About us</a></li>
+           
+    </nav>
+
+     <div class="notification-box" id="notificationBox">
+    <div class="notification-header">
+      <h4>Order Updates</h4>
+      <span class="close-btn" id="closeBox">&times;</span>
+    </div>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+
+  <section class="account-section">
+    <div class="container">
+      <h2>My Account</h2>
+
+      <div class="account-container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+          <button class="active">Personal Information</button>
+          <button>My Order</button>
+          <button>Password Manager</button>
+          <button>Logout</button>
+        </div>
+
+        <!-- Right Form Area -->
+        <div class="account-details">
+          <div class="profile-pic">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=200&q=80" alt="User">
+          </div>
+
+          <form>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Enter first name">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Enter last name">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>E-mail</label>
+              <input type="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="text" placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+              <label>Gender</label>
+              <input type="text" placeholder="Enter gender">
+            </div>
+
+            <button type="submit" class="update-btn">Update Change</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="footer-container">
+       <div class="footer-column">
+        <div class="footer-column1">
+      <div class="image-box">
+        <img src="1.png">
+        </div>
+      <div class="footer-left">
+        <div class="logo">
+          <img src="logo.png" alt="logo">
+     
+        </div>
+        <p class="social-title">Follow Us On :</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      </div>
+      </div>
+  
+    
+
+       <div class="footer-column">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="blogs.html">Blog</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="categories.html">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="track-order.html">Track your order</a></li>
+            <li><a href="description.html">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Our Information</h3>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul>
+            <li>123-456-789</li>
+            <li>example@gmail.com</li>
+            <li>72, North Street</li>
+            <li>Mumbai - 001</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+
+
+  <script>
+    const bell = document.getElementById("bellIcon");
+    const box = document.getElementById("notificationBox");
+    const close = document.getElementById("closeBox");
+
+    
+    bell.addEventListener("click", () => {
+      if (box.style.display === "block") {
+        box.style.display = "none";
+      } else {
+        box.style.display = "block";
+      }
+    });
+
+    close.addEventListener("click", () => {
+      box.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (!box.contains(e.target) && !bell.contains(e.target)) {
+        box.style.display = "none";
+      }
+    });
+
+
+     const profileIcon = document.getElementById('profileIcon');
+    const popupMenu = document.getElementById('popupMenu');
+
+    profileIcon.addEventListener('click', () => {
+      popupMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !popupMenu.contains(e.target)) {
+        popupMenu.classList.remove('show');
+      }
+    });
+  
+  </script>
+
+</body>
+</html>
